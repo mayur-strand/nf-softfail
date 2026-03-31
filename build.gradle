@@ -1,0 +1,23 @@
+plugins {
+    id 'io.nextflow.nextflow-plugin' version '0.0.1-alpha4'
+}
+
+version = '0.1.0'
+
+nextflowPlugin {
+    nextflowVersion = '25.04.6'
+
+    provider = 'sainim3'
+    className = 'sainim3.plugin.NfSoftfailPlugin'
+    extensionPoints = [
+        'sainim3.plugin.NfSoftfailExtension',
+        'sainim3.plugin.NfSoftfailFactory'
+    ]
+
+    publishing {
+        registry {
+            url = 'https://nf-plugins-registry.dev-tower.net/api'
+            authToken = project.findProperty('pluginRegistry.accessToken')
+        }
+    }
+}
